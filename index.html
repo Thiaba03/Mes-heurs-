@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f8f4">
+<title>Mes Heures — Suivi du temps de travail</title>
+<meta name="description" content="Saisissez vos horaires, calculez vos heures de travail et retrouvez vos fiches mensuelles.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Icônes d'interface autonomes, sans dépendance réseau -->
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<defs>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m4 0M7 14h2m4 0h2m-8 3h2"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6m7 6V9m7 11V4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 15.5A9 9 0 0 1 8.5 4 9 9 0 1 0 20 15.5Z"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H5V3h1zm8 0v6h5M8 13h8m-8 4h6"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h3"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20H4zM13 7l4 4"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m4 0-1 15H6L5 6m5 4v7m4-7v7"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+</defs>
+</svg>
+<div id="intro" class="bonjour-splash" role="status" aria-label="Bonjour">
+  <span class="bonjour-word" aria-hidden="true">Bonjour</span>
+</div>
+
+<div id="app" hidden>
+<header class="app-header">
+  <div class="brand"><span class="brand-mark"><svg><use href="#i-clock"/></svg></span><span>Mes<span class="brand-accent"> Heures</span></span></div>
+  <div class="header-date"><svg><use href="#i-calendar"/></svg><span id="today-label"></span></div>
+</header>
+<main id="main">
+<section data-v="accueil">
+  <div class="page-heading"><div><p class="eyebrow">Mon tableau de bord</p><h1>Bonjour <span class="wave">✳</span><br class="mobile-break"> <span>bienvenue !</span></h1><p>Gardez le contrôle de vos heures de travail.</p></div></div>
+  <div class="dashboard-grid">
+    <div class="hero-card">
+      <div class="hero-text"><h2>Chaque heure<br>compte.</h2><p>Ajoutez vos horaires pour suivre votre temps en toute simplicité.</p><button class="dark" data-go="ajouter" data-new type="button"><svg><use href="#i-plus"/></svg> Ajouter des heures</button></div>
+      <div class="calendar-art" aria-hidden="true"><div class="art-disc"></div><div class="art-sheet"><div class="art-rings"><i></i><i></i><i></i></div><div class="art-top"></div><div class="art-grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="art-clock"><span></span><b></b><i></i></div></div>
+    </div>
+    <div class="total panel" aria-live="polite">
+      <div class="section-top"><div><span class="icon-tile"><svg><use href="#i-chart"/></svg></span><h2>Ce mois-ci</h2></div><label class="month-control"><span class="sr-only">Mois à consulter</span><input type="month" id="mois"></label></div>
+      <p class="muted">Total des heures travaillées</p><strong id="total">0 h 00</strong>
+      <div class="total-footer"><span id="detail">0 journée</span><span id="average">Moyenne : —</span></div>
+    </div>
+    <div class="panel week"><div class="section-top"><h2>Aperçu de la semaine</h2><span id="week-range" class="muted"></span></div>
+      <strong id="week-total">0 h 00</strong><p class="muted week-sub">Heures travaillées cette semaine</p><div id="week-chart" class="week-chart" aria-label="Heures de la semaine"></div>
+    </div>
+    <div class="panel quick"><h2>Accès rapides</h2><div class="quick-grid">
+      <button type="button" class="quick-action" data-go="ajouter" data-new><span class="icon-tile lime"><svg><use href="#i-clock"/></svg></span><strong>Saisir mes heures</strong><svg class="quick-arrow"><use href="#i-arrow"/></svg></button>
+      <button type="button" class="quick-action" data-go="scanner"><span class="icon-tile lime"><svg><use href="#i-camera"/></svg></span><strong>Scanner ma fiche</strong><svg class="quick-arrow"><use href="#i-arrow"/></svg></button>
+      <button type="button" class="quick-action" data-go="fiche"><span class="icon-tile"><svg><use href="#i-file"/></svg></span><strong>Mes fiches</strong><svg class="quick-arrow"><use href="#i-arrow"/></svg></button>
+    </div></div>
+  </div>
+  <div class="section-top history-title"><div><h2>Journées du mois</h2><p class="muted">Retrouvez et modifiez vos horaires.</p></div><button type="button" class="text-btn" data-go="ajouter" data-new><svg><use href="#i-plus"/></svg> Ajouter</button></div>
+  <ul id="liste" class="day-list"></ul>
+  <div class="actions secondary-actions"><button type="button" class="outline" id="copier"><svg><use href="#i-copy"/></svg> Copier le récapitulatif</button><button type="button" class="outline" id="dec"><svg><use href="#i-calendar"/></svg> Charger la fiche de décembre 2026</button></div>
+  <textarea id="recap" hidden readonly aria-label="Récapitulatif à copier"></textarea>
+</section>
+<section data-v="ajouter" hidden>
+  <div class="page-heading form-heading"><button type="button" class="back-btn" data-go="accueil" aria-label="Retour à l’accueil"><svg><use href="#i-back"/></svg></button><div><h1 id="form-title">Saisir mes heures</h1><p>Renseignez vos horaires de la journée.</p></div></div>
+  <form id="form" class="entry-layout">
+    <div class="panel entry-fields">
+      <label class="field-label" for="date">Date</label><input type="date" id="date" required>
+      <div class="shift"><div class="shift-heading"><span class="icon-tile lime"><svg><use href="#i-sun"/></svg></span><div><h2>Matin</h2><span class="muted" id="morning-total">—</span></div></div>
+      <div class="grid"><label>Arrivée<input type="time" id="a"></label><label>Départ<input type="time" id="b"></label></div></div>
+      <div class="shift"><div class="shift-heading"><span class="icon-tile"><svg><use href="#i-moon"/></svg></span><div><h2>Soir</h2><span class="muted" id="evening-total">—</span></div></div>
+      <div class="grid"><label>Arrivée<input type="time" id="c"></label><label>Départ<input type="time" id="d"></label></div></div>
+    </div>
+    <div class="entry-aside">
+      <div class="live-total" aria-live="polite"><span class="icon-tile"><svg><use href="#i-clock"/></svg></span><div><span>Total travaillé</span><strong id="live-total">0 h 00</strong></div></div>
+      <p class="form-hint">Vous pouvez laisser une période vide si vous n’avez travaillé que le matin ou le soir.</p>
+      <p id="msg" role="alert"></p>
+      <button id="add" class="primary"><svg><use href="#i-check"/></svg> <span id="add-label">Enregistrer la journée</span></button>
+      <button id="cancel-edit" class="outline" type="button" hidden>Annuler la modification</button>
+    </div>
+  </form>
+</section>
+<section data-v="scanner" hidden>
+  <div class="page-heading form-heading"><button type="button" class="back-btn" data-go="accueil" aria-label="Retour à l’accueil"><svg><use href="#i-back"/></svg></button><div><h1>Scanner ma fiche</h1><p>Prenez votre fiche en photo et récupérez les horaires.</p></div></div>
+  <div class="scan-layout">
+    <div class="panel scan-capture">
+      <label for="scan-month">Mois de la fiche</label><input type="month" id="scan-month" required>
+      <div class="scan-preview" id="scan-preview-box">
+        <div id="scan-placeholder" class="scan-placeholder"><span class="icon-tile lime"><svg><use href="#i-camera"/></svg></span><h2>Photographiez votre fiche</h2><p>Posez-la à plat, avec une bonne lumière. Tous les horaires doivent être visibles.</p></div>
+        <img id="scan-image" hidden alt="Aperçu de la fiche photographiée">
+      </div>
+      <div class="scan-pick"><button id="scan-camera-btn" class="dark" type="button"><svg><use href="#i-camera"/></svg> Prendre une photo</button><button id="scan-gallery-btn" class="outline" type="button"><svg><use href="#i-image"/></svg> Choisir une image</button></div>
+      <input id="scan-camera" type="file" accept="image/*" capture="environment" hidden><input id="scan-gallery" type="file" accept="image/*" hidden>
+      <button type="button" id="scan-analyze" class="primary" disabled><svg><use href="#i-camera"/></svg> Analyser la fiche</button>
+      <div id="scan-progress" hidden><progress id="scan-progress-bar" max="1" value="0"></progress></div><p id="scan-status" role="status" aria-live="polite"></p>
+      <p class="scan-privacy"><svg><use href="#i-lock"/></svg> La photo est analysée sur cet appareil, sans être envoyée à un service externe.</p>
+    </div>
+    <div class="scan-aside">
+      <div class="live-total"><span class="icon-tile"><svg><use href="#i-clock"/></svg></span><div><span>Total des horaires reconnus</span><strong id="scan-total">0 h 00</strong><span id="scan-count" class="muted">0 journée valide</span></div></div>
+      <div class="panel scan-guidance"><h2>Vérifiez votre résultat</h2><p>La reconnaissance peut se tromper, surtout si les horaires sont écrits à la main. Corrigez les lignes avant d’enregistrer.</p><button class="outline" id="scan-manual" type="button"><svg><use href="#i-plus"/></svg> Saisir une ligne manuellement</button></div>
+    </div>
+  </div>
+  <div class="panel scan-review" id="scan-review" hidden>
+    <div class="section-top"><div><h2>Horaires à vérifier</h2><p class="muted" id="scan-review-note">Vérifiez le jour et les quatre horaires sur chaque ligne.</p></div><strong id="scan-review-total">0 h 00</strong></div>
+    <div id="scan-rows"></div>
+    <div class="scan-save-actions"><button type="button" id="scan-add-row" class="outline"><svg><use href="#i-plus"/></svg> Ajouter une journée</button><button type="button" id="scan-save" class="primary"><svg><use href="#i-check"/></svg> Enregistrer les journées</button></div>
+    <p id="scan-error" role="alert"></p>
+  </div>
+  <details class="panel scan-raw" id="scan-raw" hidden><summary>Texte extrait de la photo</summary><pre id="scan-raw-text"></pre></details>
+</section>
+<section data-v="fiche" hidden>
+  <div class="page-heading"><div><h1>Mes fiches</h1><p>Consultez et exportez votre récapitulatif mensuel.</p></div></div>
+  <div class="report-layout">
+    <div class="panel report-summary"><span class="icon-tile lime"><svg><use href="#i-file"/></svg></span><h2>Fiche mensuelle</h2><label>Mois de la fiche<input type="month" id="report-month"></label><strong id="report-total">0 h 00</strong><p id="report-detail" class="muted"></p><button type="button" class="primary" id="pdf"><svg><use href="#i-download"/></svg> Télécharger la fiche (PDF)</button></div>
+    <div class="panel report-list"><h2>Récapitulatif des journées</h2><ul id="report-days" class="report-days"></ul></div>
+  </div>
+  <label class="panel photo-panel" id="photo-bloc" hidden>Lire une photo de la fiche<input type="file" id="photo" accept="image/*"></label>
+  <p id="etat" role="status"></p>
+  <div id="verif" class="panel" hidden><h2>Vérifiez avant d’ajouter</h2><p>Comparez chaque ligne avec le papier et corrigez les erreurs de lecture.</p><div id="lignes"></div><div class="actions"><button type="button" class="primary" id="valider">Ajouter ces journées</button><button type="button" class="outline" id="annuler">Annuler</button></div></div>
+</section>
+</main>
+<nav class="bottom-nav" aria-label="Navigation principale">
+  <button type="button" data-go="accueil" aria-current="page"><svg><use href="#i-home"/></svg><span>Accueil</span></button>
+  <button type="button" data-go="ajouter" data-new><svg><use href="#i-clock"/></svg><span>Mes heures</span></button>
+  <button type="button" data-go="scanner"><svg><use href="#i-camera"/></svg><span>Scanner</span></button>
+  <button type="button" data-go="fiche"><svg><use href="#i-chart"/></svg><span>Mes fiches</span></button>
+</nav>
+<div class="toast" id="toast" role="status" hidden></div>
+</div>
+<script src="app.js"></script>
+<script src="scanner-parser.js"></script>
+<script src="scanner.js"></script>
+</body>
+</html>
